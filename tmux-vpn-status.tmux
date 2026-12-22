@@ -65,7 +65,7 @@ main() {
 
   # VPN active connectons
   CMD_OUTPUT="$($cmd 2>/dev/null)"
-  if [ -z "${CMD_OUTPUT}"]; then
+  if [ -z "${CMD_OUTPUT}" ]; then
     TMUX_VPN_STATUS=""
   else
     TMUX_VPN_STATUS+="#[fg=colour250]#[fg=${3}]#[fg=${text_color}]${CMD_OUTPUT}"
