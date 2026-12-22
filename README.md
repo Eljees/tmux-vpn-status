@@ -20,7 +20,7 @@ Clone the repo:
 
 Add this line to the bottom of `.tmux.conf`:
 
-    run-shell $HOME/.tmux/plugins/tmux-vpn-status/tmux_vpn_status.tmux
+    run-shell $HOME/.tmux/plugins/tmux-vpn-status/tmux-vpn-status.tmux
 
 Reload TMUX environment:
 
@@ -34,10 +34,10 @@ Add `#(/bin/bash $HOME/.tmux/plugins/tmux-vpn-status/tmux-vpn-status.tmux)` stri
 
 Optionally configure the plugin with:
 
-    set -g @vpn_status_cmd 'your_custom_bash_function'
-    set -g @vpn_status_symbol_enable 'true'
-    set -g @vpn_status_symbole_color 'yellow'
-    set -g @vpn_status_text_color 'yellow'
+    set -g @vpn-status-cmd 'your_custom_bash_function'
+    set -g @vpn-status-symbol-enable 'true'
+    set -g @vpn-status-symbol-color 'yellow'
+    set -g @vpn-status-text-color 'yellow'
 
 ### Changing the vpn status function
 
@@ -50,4 +50,4 @@ function _tmux_vpn_status_cmd_override() {
 }
 ```
 
-Then add `set -g @vpn_status_cmd '_tmux_vpn_status_cmd_override'` in your `tmux.conf` file.
+Then add `set -g @vpn-status-cmd '_tmux_vpn_status_cmd_override'` in your `tmux.conf` file.
