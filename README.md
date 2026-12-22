@@ -26,6 +26,41 @@ Reload TMUX environment:
 
     $ tmux source-file ~/.tmux.conf
 
+### Installation with Nix / [Home Manager](https://github.com/nix-community/home-manager)
+
+Add the flake to your inputs:
+
+```nix
+inputs.tmux-vpn-status.url = "github:alexandregv/tmux-vpn-status";
+```
+
+Then add the plugin to `programs.tmux.plugins`, and reference its script in your status line:
+
+```nix
+{ pkgs, inputs, ... }:
+let
+  tmux-vpn-status = inputs.tmux-vpn-status.packages.${pkgs.stdenv.hostPlatform.system}.default;
+in
+{
+  programs.tmux = {
+    enable = true;
+    plugins = [
+      {
+        plugin = tmux-vpn-status;
+        extraConfig = ''
+          set -g @vpn-status-text-color 'yellow'
+        '';
+      }
+    ];
+    extraConfig = ''
+      set -g status-right "... #(${tmux-vpn-status.rtp}) ..."
+    '';
+  };
+}
+```
+
+A development shell is available with `nix develop`.
+
 ### Configuration
 
 Add `#(/bin/bash $HOME/.tmux/plugins/tmux-vpn-status/tmux-vpn-status.tmux)` string to your existing status-right or status-left tmux option.
